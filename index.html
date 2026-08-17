@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Israel Pacheco — Ingeniería de Alimentos</title>
+<meta name="description" content="Israel Pacheco, Ingeniero en Alimentos. Investigación en nutrición, seguridad alimentaria e innovación agroalimentaria en Panamá.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;600;700;800;900&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#12130f;
+    --paper:#fdfcf8;
+    --cream:#f3efe4;
+    --green:#243f2c;
+    --green-deep:#152219;
+    --gold:#a9822f;
+    --line:#12130f;
+    --muted:#5c5c54;
+    --maxw:1160px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Big Shoulders Display',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.01em;
+    font-weight:800;
+    line-height:0.92;
+    margin:0;
+  }
+  .voice{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-weight:400;
+  }
+  .mono{
+    font-family:'IBM Plex Mono',monospace;
+    letter-spacing:0.04em;
+  }
+  a{color:inherit;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 40px;}
+  img{max-width:100%;display:block;}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(253,252,248,0.94);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid rgba(18,19,15,0.12);
+  }
+  nav{
+    max-width:var(--maxw);margin:0 auto;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 40px;
+  }
+  .brand{
+    font-family:'Big Shoulders Display',sans-serif;
+    font-weight:800;font-size:22px;text-transform:uppercase;
+    letter-spacing:0.03em;
+  }
+  .brand span{color:var(--green);}
+  .navlinks{display:flex;gap:34px;list-style:none;margin:0;padding:0;}
+  .navlinks a{
+    font-size:13px;text-transform:uppercase;letter-spacing:0.08em;
+    font-weight:600;text-decoration:none;color:var(--ink);
+    padding-bottom:3px;border-bottom:2px solid transparent;
+    transition:border-color .2s;
+  }
+  .navlinks a:hover{border-color:var(--green);}
+  .navcta{
+    font-size:13px;text-transform:uppercase;letter-spacing:0.08em;font-weight:700;
+    background:var(--ink);color:var(--paper);
+    padding:10px 20px;text-decoration:none;
+  }
+  .navcta:hover{background:var(--green);}
+  .menubtn{display:none;background:none;border:none;font-size:24px;cursor:pointer;color:var(--ink);}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:88px 0 64px;}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;letter-spacing:0.12em;text-transform:uppercase;
+    color:var(--green);margin-bottom:22px;display:flex;align-items:center;gap:12px;
+  }
+  .eyebrow::before{content:"";width:34px;height:2px;background:var(--green);display:inline-block;}
+  .hero h1{font-size:clamp(56px,9vw,118px);}
+  .hero-tagline{
+    font-size:clamp(20px,2.4vw,26px);
+    max-width:640px;margin:26px 0 34px;color:var(--muted);
+  }
+  .hero-cta{display:flex;gap:16px;flex-wrap:wrap;}
+  .btn{
+    display:inline-block;padding:15px 30px;text-decoration:none;
+    font-size:13px;text-transform:uppercase;letter-spacing:0.09em;font-weight:700;
+    border:1px solid var(--ink);
+  }
+  .btn-solid{background:var(--ink);color:var(--paper);}
+  .btn-solid:hover{background:var(--green);border-color:var(--green);}
+  .btn-outline{background:transparent;color:var(--ink);}
+  .btn-outline:hover{background:var(--ink);color:var(--paper);}
+
+  .heroimg-strip{
+    margin-top:60px;height:2px;background:var(--ink);
+  }
+
+  /* ---------- DIVIDER BAR ---------- */
+  .barhead{border-top:6px solid var(--ink);padding-top:26px;margin:0 0 40px;}
+  .barhead .kicker{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.14em;
+    text-transform:uppercase;color:var(--gold);margin-bottom:10px;display:block;
+  }
+  .barhead h2{font-size:clamp(34px,5vw,58px);}
+
+  section{padding:90px 0;}
+  .section-alt{background:var(--cream);}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:70px;align-items:start;}
+  .about-grid p{font-size:17px;line-height:1.75;color:#2c2c26;margin:0 0 18px;}
+  .factbox{border-left:3px solid var(--green);padding-left:22px;}
+  .factbox dt{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;
+    letter-spacing:0.08em;color:var(--muted);margin-top:20px;
+  }
+  .factbox dt:first-child{margin-top:0;}
+  .factbox dd{margin:4px 0 0;font-size:16px;font-weight:600;}
+
+  /* ---------- EXPERIENCE ---------- */
+  .timeline{border-top:1px solid rgba(18,19,15,0.18);}
+  .trow{
+    display:grid;grid-template-columns:180px 1fr;gap:36px;
+    padding:34px 0;border-bottom:1px solid rgba(18,19,15,0.18);
+  }
+  .trow .when{
+    font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--green);
+    letter-spacing:0.02em;padding-top:4px;
+  }
+  .trow h3{
+    font-family:'Big Shoulders Display',sans-serif;font-weight:700;
+    text-transform:none;font-size:25px;letter-spacing:0;margin-bottom:4px;
+  }
+  .trow .org{color:var(--muted);font-size:14px;margin-bottom:12px;font-weight:500;}
+  .trow ul{margin:0;padding-left:18px;}
+  .trow li{font-size:15px;line-height:1.65;color:#2c2c26;margin-bottom:6px;}
+
+  /* ---------- EDUCATION ---------- */
+  .edu-cards{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--ink);border:1px solid var(--ink);}
+  .edu-card{background:var(--paper);padding:36px;}
+  .edu-card .deg{
+    font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:24px;
+    margin-bottom:6px;
+  }
+  .edu-card .inst{color:var(--green);font-weight:600;font-size:14px;margin-bottom:16px;}
+  .edu-card .when{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted);margin-bottom:16px;display:block;}
+  .edu-card ul{margin:0;padding-left:18px;}
+  .edu-card li{font-size:14px;line-height:1.6;color:#2c2c26;margin-bottom:6px;}
+  .thesis{
+    margin-top:16px;padding-top:16px;border-top:1px dashed rgba(18,19,15,0.3);
+    font-family:'Fraunces',serif;font-style:italic;font-size:14.5px;color:#3a3a32;
+  }
+
+  /* ---------- PROJECTS ---------- */
+  .sample{border:1px solid var(--ink);margin-bottom:26px;}
+  .sample-head{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 26px;background:var(--ink);color:var(--paper);
+  }
+  .sample-id{font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:0.06em;}
+  .sample-tag{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;
+    letter-spacing:0.08em;background:var(--gold);color:#241c07;padding:4px 10px;
+  }
+  .sample-body{padding:30px 26px;}
+  .sample-body h3{
+    font-family:'Big Shoulders Display',sans-serif;font-weight:700;text-transform:none;
+    font-size:26px;letter-spacing:0;margin-bottom:12px;max-width:640px;
+  }
+  .sample-body p{font-size:15.5px;line-height:1.7;color:#2c2c26;margin:0 0 14px;}
+  .sample-meta{display:flex;gap:26px;flex-wrap:wrap;margin-top:16px;}
+  .sample-meta div{font-size:13px;}
+  .sample-meta span{display:block;font-family:'IBM Plex Mono',monospace;font-size:10.5px;text-transform:uppercase;color:var(--muted);letter-spacing:0.06em;margin-bottom:3px;}
+  .sample-body a.link{color:var(--green);font-weight:600;text-decoration:underline;font-size:14px;}
+
+  /* ---------- HONORS / CONF ---------- */
+  .honor-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;}
+  .honor{border-top:3px solid var(--green);padding-top:18px;}
+  .honor .when{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted);margin-bottom:10px;display:block;}
+  .honor h4{font-size:18px;font-weight:600;margin:0 0 8px;font-family:'Inter',sans-serif;}
+  .honor p{font-size:14px;line-height:1.6;color:#2c2c26;margin:0;}
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid rgba(18,19,15,0.18);border-left:1px solid rgba(18,19,15,0.18);}
+  .skillcol{border-right:1px solid rgba(18,19,15,0.18);border-bottom:1px solid rgba(18,19,15,0.18);padding:28px 26px;}
+  .skillcol h4{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;text-transform:uppercase;
+    letter-spacing:0.08em;color:var(--green);margin-bottom:14px;
+  }
+  .skillcol ul{margin:0;padding:0;list-style:none;}
+  .skillcol li{font-size:13.5px;line-height:1.6;padding:6px 0;border-bottom:1px dotted rgba(18,19,15,0.2);}
+  .skillcol li:last-child{border-bottom:none;}
+
+  .lang-row{display:flex;gap:60px;margin-top:50px;flex-wrap:wrap;align-items:flex-end;}
+  .lang-item .lbl{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;}
+  .lang-item .val{font-family:'Big Shoulders Display',sans-serif;font-size:40px;font-weight:800;color:var(--green);}
+
+  /* ---------- CERT ---------- */
+  .cert-list{border-top:1px solid rgba(18,19,15,0.18);}
+  .cert{display:grid;grid-template-columns:1fr 2fr;gap:30px;padding:22px 0;border-bottom:1px solid rgba(18,19,15,0.18);}
+  .cert .issuer{font-weight:700;font-size:14.5px;}
+  .cert .title{font-size:14.5px;color:#2c2c26;}
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  footer{background:var(--green-deep);color:#eef0e6;padding:90px 0 40px;}
+  footer .barhead{border-top-color:#eef0e6;}
+  footer .barhead .kicker{color:var(--gold);}
+  .contact-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:60px;margin-top:20px;}
+  .contact-grid p.lead{font-size:19px;line-height:1.6;max-width:520px;color:#d8dccb;}
+  .contact-list{list-style:none;margin:34px 0 0;padding:0;}
+  .contact-list li{padding:14px 0;border-top:1px solid rgba(238,240,230,0.18);display:flex;justify-content:space-between;gap:20px;}
+  .contact-list li:last-child{border-bottom:1px solid rgba(238,240,230,0.18);}
+  .contact-list span.k{font-family:'IBM Plex Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:#9fae9a;}
+  .contact-list a{text-decoration:none;font-weight:600;color:#eef0e6;}
+  .contact-list a:hover{color:var(--gold);}
+  .foot-bottom{
+    margin-top:70px;padding-top:24px;border-top:1px solid rgba(238,240,230,0.18);
+    display:flex;justify-content:space-between;font-size:12.5px;color:#9fae9a;flex-wrap:wrap;gap:10px;
+  }
+
+  @media (max-width: 900px){
+    .wrap{padding:0 22px;}
+    nav{padding:16px 22px;}
+    .navlinks{display:none;}
+    .menubtn{display:block;}
+    .about-grid,.contact-grid{grid-template-columns:1fr;gap:36px;}
+    .edu-cards{grid-template-columns:1fr;}
+    .honor-grid{grid-template-columns:1fr;}
+    .skills-grid{grid-template-columns:1fr 1fr;}
+    .trow{grid-template-columns:1fr;gap:8px;}
+    .cert{grid-template-columns:1fr;gap:6px;}
+    .sample-meta{gap:18px;}
+  }
+  @media (max-width:560px){
+    .skills-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="brand">Israel <span>Pacheco</span></div>
+    <ul class="navlinks">
+      <li><a href="#sobre-mi">Sobre mí</a></li>
+      <li><a href="#experiencia">Experiencia</a></li>
+      <li><a href="#educacion">Educación</a></li>
+      <li><a href="#proyectos">Proyectos</a></li>
+      <li><a href="#reconocimientos">Reconocimientos</a></li>
+    </ul>
+    <a class="navcta" href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Ingeniería de Alimentos · Panamá</span>
+    <h1>Israel<br>Pacheco</h1>
+    <p class="hero-tagline voice">Ciencia de los alimentos al servicio de la nutrición, la seguridad alimentaria y la innovación agroalimentaria en Panamá.</p>
+    <div class="hero-cta">
+      <a class="btn btn-solid" href="#proyectos">Ver proyectos</a>
+      <a class="btn btn-outline" href="#contacto">Contactar</a>
+    </div>
+  </div>
+  <div class="heroimg-strip"></div>
+</section>
+
+<section id="sobre-mi">
+  <div class="wrap">
+    <div class="barhead">
+      <span class="kicker">01 — Perfil</span>
+      <h2>Sobre mí</h2>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p>Estudiante de Ingeniería de Alimentos con experiencia práctica en seguridad alimentaria, desarrollo de productos nutricionales y aseguramiento de la calidad. Motivado por convertir la innovación científica en soluciones agroalimentarias sostenibles y promotoras de salud para comunidades panameñas.</p>
+        <p>Reconocido por su capacidad de trabajo en equipo, su enfoque proactivo para resolver problemas y su compromiso con el aprendizaje continuo y la excelencia académica — cualidades que ha llevado desde el laboratorio hasta el escenario, como ponente en congresos nacionales e internacionales.</p>
+      </div>
+      <dl class="factbox">
+        <dt>Formación</dt>
+        <dd>Ingeniería de Alimentos, Summa Cum Laude</dd>
+        <dt>Enfoque de investigación</dt>
+        <dd>Fortificación nutricional con materia prima regional</dd>
+        <dt>Distinción</dt>
+        <dd>Top 10% de la clase · Sigma Lambda (2022–2024)</dd>
+        <dt>Idiomas</dt>
+        <dd>Español (nativo) · Inglés (C1)</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="experiencia" class="section-alt">
+  <div class="wrap">
+    <div class="barhead">
+      <span class="kicker">02 — Trayectoria</span>
+      <h2>Experiencia</h2>
+    </div>
+    <div class="timeline">
+      <div class="trow">
+        <div class="when">Ene 2026 —<br>Jun 2026</div>
+        <div>
+          <h3>Instructor de Laboratorio de Química B-3</h3>
+          <div class="org">Universidad Tecnológica de Panamá</div>
+          <ul>
+            <li>Impartió sesiones del Laboratorio de Química I para estudiantes de pregrado.</li>
+            <li>Supervisó experimentos garantizando el cumplimiento de normas de seguridad y Buenas Prácticas de Laboratorio (BPL).</li>
+            <li>Evaluó el desempeño práctico, informes y habilidades experimentales del estudiantado.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="trow">
+        <div class="when">Jul 2024 —<br>Actualidad</div>
+        <div>
+          <h3>Asistente Académico Estudiantil</h3>
+          <div class="org">Decanato de la Facultad de Ciencias y Tecnología · UTP</div>
+          <ul>
+            <li>Apoya la coordinación académica y administrativa de una facultad de ~250 estudiantes y 10 colaboradores.</li>
+            <li>Asistente de cátedra en Cálculo I, brindando apoyo a más de 40 estudiantes por semestre.</li>
+            <li>Coordina la logística de 16 eventos académicos anuales, con hasta 100 asistentes cada uno.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="trow">
+        <div class="when">Ene 2025 —<br>Mar 2025</div>
+        <div>
+          <h3>Pasantía — Gerente del Club de Seguridad Alimentaria</h3>
+          <div class="org">PriceSmart, Inc. — Panamá</div>
+          <ul>
+            <li>Lideró 20 sesiones y talleres de capacitación en seguridad alimentaria, alcanzando a 120 colaboradores.</li>
+            <li>Coordinó auditorías internas que contribuyeron a un aumento del 15% en el puntaje de cumplimiento.</li>
+            <li>Apoyó la implementación de Buenas Prácticas de Manufactura (BPM), reduciendo incidentes de seguridad en un 25%.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="trow">
+        <div class="when">May 2023 —<br>Dic 2023</div>
+        <div>
+          <h3>Asistente Académico — Coordinación de Química</h3>
+          <div class="org">Universidad Tecnológica de Panamá</div>
+          <ul>
+            <li>Apoyó a 10 profesores en la preparación de materiales educativos y recursos de laboratorio para más de 100 estudiantes.</li>
+            <li>Supervisó más de 50 sesiones de laboratorio estudiantil, asegurando el cumplimiento de protocolos de seguridad.</li>
+            <li>Contribuyó a 3 proyectos de investigación mediante la recolección y el análisis de datos.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="educacion">
+  <div class="wrap">
+    <div class="barhead">
+      <span class="kicker">03 — Formación</span>
+      <h2>Educación</h2>
+    </div>
+    <div class="edu-cards">
+      <div class="edu-card">
+        <span class="when">2020 — 2026 · Ciudad de Panamá</span>
+        <div class="deg">Licenciatura en Ingeniería de Alimentos</div>
+        <div class="inst">Universidad Tecnológica de Panamá</div>
+        <ul>
+          <li>Top 10% de la clase; Sociedad de Honor Sigma Lambda (2022, 2023 y 2024)</li>
+          <li>Investigación enfocada en el desarrollo de productos nutricionales con materia prima regional</li>
+          <li>Calificación final: Summa Cum Laude</li>
+        </ul>
+        <div class="thesis">"Desarrollo y caracterización de productos alimenticios fortificados con concentrados proteicos de leguminosas panameñas: una solución innovadora contra la desnutrición."</div>
+      </div>
+      <div class="edu-card">
+        <span class="when">2007 — 2020 · Ciudad de Panamá</span>
+        <div class="deg">Bachillerato en Tecnología e Informática</div>
+        <div class="inst">Colegio Nuestra Señora de Lourdes</div>
+        <ul>
+          <li>Cuadro de Honor (varios años consecutivos)</li>
+          <li>Formación en ciencias, tecnología y pensamiento computacional</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="proyectos" class="section-alt">
+  <div class="wrap">
+    <div class="barhead">
+      <span class="kicker">04 — Investigación</span>
+      <h2>Proyectos</h2>
+    </div>
+
+    <div class="sample">
+      <div class="sample-head">
+        <span class="sample-id">Muestra 01 · 2025</span>
+        <span class="sample-tag">2º lugar · JIC</span>
+      </div>
+      <div class="sample-body">
+        <h3>Bebida láctea saborizada con especias de calabaza</h3>
+        <p>Formulación de una bebida láctea a base de leche descremada, fortificada con calabaza, concentrado proteico de frijol chiricano y zanahoria. Se evaluaron propiedades fisicoquímicas, ópticas y nutricionales para proponer un alimento funcional frente a deficiencias nutricionales.</p>
+        <div class="sample-meta">
+          <div><span>Reconocimiento</span>Finalista, Jornada de Iniciación Científica (JIC) — UTP</div>
+          <div><span>Resultado</span>2º lugar en la Gran Final, categoría Ciencias Naturales</div>
+          <div><span>Premio</span>USD 450</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sample">
+      <div class="sample-head">
+        <span class="sample-id">Muestra 02 · 2022 — 2023</span>
+        <span class="sample-tag">Fondos SENACYT</span>
+      </div>
+      <div class="sample-body">
+        <h3>Papilla de alto valor nutricional con materia prima regional</h3>
+        <p>Proyecto científico-tecnológico enfocado en desarrollar una papilla rica en nutrientes elaborada con leguminosas, frutas y vegetales nativos, orientada a combatir la desnutrición en poblaciones vulnerables y promover la sostenibilidad alimentaria.</p>
+        <div class="sample-meta">
+          <div><span>Financiamiento</span>Ganador, II Convocatoria SENACYT de Emprendimiento Innovador (Preincubación) — más de B/. 8,000</div>
+          <div><span>Reconocimiento</span>Finalista global, IUFoST Food Product Development Competition</div>
+        </div>
+        <a class="link" href="https://www.prensa.com/vivir/tare-representara-a-panama-en-el-congreso-mundial-de-lufost-2024-en-italia/" target="_blank" rel="noopener">Leer cobertura en La Prensa →</a>
+      </div>
+    </div>
+
+    <div class="sample">
+      <div class="sample-head">
+        <span class="sample-id">Muestra 03 · 2021 — 2022</span>
+        <span class="sample-tag">SLAN 2023 · Ecuador</span>
+      </div>
+      <div class="sample-body">
+        <h3>Galletas de trigo y avena fortificadas con harina de gandul</h3>
+        <p>Investigación sobre la formulación y caracterización fisicoquímica de galletas fortificadas con harina de gandul (Cajanus cajan), leguminosa libre de gluten rica en proteína y minerales, evaluando su potencial para programas de alimentación escolar y contextos humanitarios.</p>
+        <div class="sample-meta">
+          <div><span>Presentación</span>XX Congreso Latinoamericano de Nutrición (SLAN), Cuenca, Ecuador</div>
+        </div>
+        <a class="link" href="https://www.alanrevista.org/ediciones/2023/suplemento-1/art-213/" target="_blank" rel="noopener">Ver publicación →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reconocimientos">
+  <div class="wrap">
+    <div class="barhead">
+      <span class="kicker">05 — Divulgación</span>
+      <h2>Conferencias &amp; Reconocimientos</h2>
+    </div>
+    <div class="honor-grid">
+      <div class="honor">
+        <span class="when">Nov 2025</span>
+        <h4>Semana Global del Emprendimiento — UTP</h4>
+        <p>Ponente en conferencia interdisciplinaria sobre la transformación de la investigación en ingeniería de alimentos hacia un emprendimiento de identidad regional.</p>
+      </div>
+      <div class="honor">
+        <span class="when">2023 — 2025</span>
+        <h4>Expo ConCiencia — OEI Panamá</h4>
+        <p>Ponente en la Noche de Investigadores Iberoamericanos, presentando proyectos de investigación en ciencia de alimentos al público joven.</p>
+      </div>
+      <div class="honor">
+        <span class="when">Dic 2024 / Mar 2024</span>
+        <h4>Foros de Bromatología — UIP</h4>
+        <p>Ponente en el I y II Foro de Investigación y Desarrollo en Bromatología, presentando resultados sobre papillas y galletas fortificadas.</p>
+      </div>
+      <div class="honor">
+        <span class="when">Oct 2023</span>
+        <h4>SLAN 2023 — Cuenca, Ecuador</h4>
+        <p>Presentó investigación sobre galletas fortificadas con harina de gandul en el XX Congreso Latinoamericano de Nutrición.</p>
+      </div>
+      <div class="honor">
+        <span class="when">Nov 2022</span>
+        <h4>"Mentes Brillantes" — MEDCOM</h4>
+        <p>Reconocido en televisión nacional como uno de los estudiantes destacados de la UTP por el desarrollo de un producto alimenticio innovador.</p>
+      </div>
+      <div class="honor">
+        <span class="when">2023 — 2025</span>
+        <h4>Sociedad de Honor Sigma Lambda</h4>
+        <p>Distinción otorgada a estudiantes con desempeño académico sobresaliente en ingeniería y ciencias aplicadas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap">
+    <div class="barhead">
+      <span class="kicker">06 — Capacidades</span>
+      <h2>Habilidades &amp; Certificaciones</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skillcol">
+        <h4>Comunicación</h4>
+        <ul>
+          <li>Comunicación técnica y académica</li>
+          <li>Presentaciones orales y pósteres</li>
+          <li>Comunicación intercultural</li>
+        </ul>
+      </div>
+      <div class="skillcol">
+        <h4>Herramientas digitales</h4>
+        <ul>
+          <li>Word · Excel · PowerPoint</li>
+          <li>Organización y análisis de datos</li>
+          <li>Google Workspace · Teams</li>
+        </ul>
+      </div>
+      <div class="skillcol">
+        <h4>Organización</h4>
+        <ul>
+          <li>Gestión de tiempo y prioridades</li>
+          <li>Coordinación de eventos académicos</li>
+          <li>Documentación metódica</li>
+        </ul>
+      </div>
+      <div class="skillcol">
+        <h4>Liderazgo</h4>
+        <ul>
+          <li>Trabajo en equipo e investigación</li>
+          <li>Coordinación de tareas en equipos pequeños</li>
+          <li>Adaptabilidad y resolución de problemas</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="lang-row">
+      <div class="lang-item"><span class="lbl">Español</span><div class="val">Nativo</div></div>
+      <div class="lang-item"><span class="lbl">Inglés — lectura</span><div class="val">C1</div></div>
+      <div class="lang-item"><span class="lbl">Inglés — habla</span><div class="val">C1</div></div>
+      <div class="lang-item"><span class="lbl">Inglés — escritura</span><div class="val">C1</div></div>
+    </div>
+
+    <div class="cert-list" style="margin-top:60px;">
+      <div class="cert"><div class="issuer">CAF — Banco de Desarrollo de América Latina y el Caribe</div><div class="title">Economía Pública</div></div>
+      <div class="cert"><div class="issuer">CAF — Banco de Desarrollo de América Latina y el Caribe</div><div class="title">Cómo financiar proyectos de inversión: herramientas para gobiernos subnacionales</div></div>
+      <div class="cert"><div class="issuer">FAO — Organización de las Naciones Unidas para la Alimentación y la Agricultura</div><div class="title">Política comercial en apoyo a la seguridad alimentaria y la nutrición</div></div>
+      <div class="cert"><div class="issuer">FAO — Organización de las Naciones Unidas para la Alimentación y la Agricultura</div><div class="title">Aseguramiento de la calidad de semillas</div></div>
+    </div>
+  </div>
+</section>
+
+<footer id="contacto">
+  <div class="wrap">
+    <div class="barhead">
+      <span class="kicker">07 — Contacto</span>
+      <h2>Trabajemos juntos</h2>
+    </div>
+    <div class="contact-grid">
+      <p class="lead voice">Disponible para colaborar en investigación aplicada, desarrollo de productos y proyectos de seguridad alimentaria en Panamá y la región.</p>
+      <ul class="contact-list">
+        <li><span class="k">Correo</span><a href="mailto:israelpachecosingh@gmail.com">israelpachecosingh@gmail.com</a></li>
+        <li><span class="k">Teléfono</span><a href="tel:+50766002720">+507 6600-2720</a></li>
+        <li><span class="k">Ubicación</span><span>Ciudad de Panamá, Panamá</span></li>
+      </ul>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Israel Pacheco</span>
+      <span>Ingeniería de Alimentos · Universidad Tecnológica de Panamá</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
